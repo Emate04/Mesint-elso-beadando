@@ -1,0 +1,7 @@
+Manifest-Version: 1.0
+Build-Jdk-Spec: 20
+Class-Path: lib/jackson-databind-2.18.2.jar lib/jackson-annotations-2.18
+ .2.jar lib/jackson-core-2.18.2.jar
+Main-Class: hu.uni.miskolc.ai.Main
+Created-By: Maven Integration for Eclipse
+

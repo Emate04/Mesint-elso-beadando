@@ -1,0 +1,54 @@
+package hu.uni.miskolc.ai.searchalgorithms.algorithm;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.PriorityQueue;
+import hu.uni.miskolc.ai.searchalgorithms.model.Edge;
+import hu.uni.miskolc.ai.searchalgorithms.model.Graph;
+import hu.uni.miskolc.ai.searchalgorithms.model.Node;
+import hu.uni.miskolc.ai.searchalgorithms.model.Path;
+
+public class BestFirstSearch extends GraphSearch {
+
+	public BestFirstSearch() {
+	}
+
+	@Override
+	public Path search(Graph graph, Node start, Node goal) {
+		
+		Comparator<Path> pathComparator = new Comparator<Path>() {
+			@Override
+			public int compare(Path p1, Path p2) {
+				int heuristicCompare = Integer.compare(p1.getHeuristic(), p2.getHeuristic());
+				if (heuristicCompare != 0) {
+					return heuristicCompare;
+				}
+				return p1.toString().compareTo(p2.toString());
+			}
+		};
+		
+		PriorityQueue<Path> openList = new PriorityQueue<>(pathComparator);
+		openList.add(new Path(start));
+
+		while (!openList.isEmpty()) {
+			Path currentPath = openList.poll();
+			Node lastNode = currentPath.getLast();
+
+			if (lastNode.equals(goal)) {
+				return currentPath;
+			}
+
+			for (Edge edge : lastNode.getEdges()) {
+				Node neighbor = edge.getDestination();
+
+				if (!currentPath.getNodes().contains(neighbor)) { 
+					Path newPath = new Path(new ArrayList<>(currentPath.getNodes()), currentPath.getLength());
+					newPath.addNode(neighbor, (int) edge.getWeight());
+					openList.add(newPath);
+				}
+			}
+		}
+
+		return null;
+	}
+}
